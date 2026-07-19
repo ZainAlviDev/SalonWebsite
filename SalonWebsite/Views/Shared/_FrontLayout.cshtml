@@ -1,0 +1,145 @@
+﻿@inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor
+@using Microsoft.AspNetCore.Http
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Title -->
+    <title>Beauty Saloon Reservation System</title>
+
+    <!-- Favicon -->
+    <link rel="icon" href="~/img/core-img/favicon.png">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="~/style.css">
+    <link rel="stylesheet" href="~/css/bootstrap.min.css">
+    <link rel="stylesheet" href="~/css/animate.css">
+    <link rel="stylesheet" href="~/css/default-assets/classy-nav.css">
+    <link rel="stylesheet" href="~/css/owl.carousel.min.css">
+    <link rel="stylesheet" href="~/css/magnific-popup.css">
+    <link rel="stylesheet" href="~/css/font-awesome.min.css">
+
+    <link rel="stylesheet" href="~/css/material-design-iconic-font.min.css">
+    <link rel="stylesheet" href="~/css/style.css">
+
+
+</head>
+
+<body>
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader"></div>
+    </div>
+
+    <header class="header-area" style="background:#000000;">
+        <div class="classy-nav-container breakpoint-off">
+            <div class="container">
+                <!-- Classy Menu -->
+                <nav class="classy-navbar justify-content-between" id="conferNav">
+
+                    <!-- Logo -->
+                    <a class="nav-brand" asp-controller="Front" asp-action="Index"><img src="~/img/cooltext-357140055124572.png" alt="" style=" width:400px;"></a>
+
+                    <!-- Navbar Toggler -->
+                    <div class="classy-navbar-toggler">
+                        <span class="navbarToggler"><span></span><span></span><span></span></span>
+                    </div>
+
+                    <!-- Menu -->
+                    <div class="classy-menu">
+                        <!-- Menu Close Button -->
+                        <div class="classycloseIcon">
+                            <div class="cross-wrap"><span class="top"></span><span class="bottom"></span></div>
+                        </div>
+                        <!-- Nav Start -->
+                        <div class="classynav">
+                            <ul id="nav">
+                                <li class="active"><a asp-controller="Front" asp-action="Index">Home</a></li>
+                                <li class="active"> <a asp-controller="Front" asp-action="Services">Services</a></li>
+                                <li class="active"><a asp-controller="Front" asp-action="Deals">Deals</a></li>
+                                @if (HttpContextAccessor.HttpContext.Session.GetString("UserID") != null)
+                                {
+
+                                    <li class="active">
+                                        <a href="#">Booking</a>
+                                        <ul class="dropdown">
+                                            <li><a asp-controller="Front" asp-action="MyBooking">My Booking</a></li>
+                                            <li><a asp-controller="Front" asp-action="Logout">@HttpContextAccessor.HttpContext.Session.GetString("UserID")-Signout</a></li>
+
+
+                                        </ul>
+                                    </li>
+                                }
+                                    
+                                </ul>
+                            @if (HttpContextAccessor.HttpContext.Session.GetString("UserID") != null)
+                            {
+                                <a href="#" class="btn confer-btn mt-3 mt-lg-0 ml-3 ml-lg-5">Welcome!@HttpContextAccessor.HttpContext.Session.GetString("UserName")-Logout <i class="zmdi zmdi-long-arrow-right"></i></a>
+
+                                <!-- Get Tickets Button -->
+                            }
+                            else
+                            {
+                                <a asp-controller="Front" asp-action="Login" class="btn confer-btn mt-3 mt-lg-0 ml-3 ml-lg-5">Login <i class="zmdi zmdi-long-arrow-right"></i></a>
+
+                            }
+                        </div>
+                        <!-- Nav End -->
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+    @RenderBody()
+    <footer class="footer-area bg-img bg-overlay-2 section-padding-100-0">
+        <!-- Main Footer Area -->
+        <div class="main-footer-area">
+            <div class="container">
+
+            </div>
+        </div>
+
+        <!-- Copywrite Area -->
+        <div class="container">
+            <div class="copywrite-content">
+                <div class="row">
+                    <!-- Copywrite Text -->
+                    <div class="col-12 col-md-6">
+                        <div class="copywrite-text">
+                            <p>
+                                <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+                                Copyright &copy;
+                                <script>document.write(new Date().getFullYear());</script> All rights reserved | Designed  by <a href="#" target="_blank">Muhammad Nadeem & zain Alvi</a>
+                                <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Footer Menu -->
+                    <div class="col-12 col-md-6">
+                        <div class="footer-menu">
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- **** All JS Files ***** -->
+    <!-- jQuery 2.2.4 -->
+    <script src="~/js/jquery.min.js"></script>
+    <!-- Popper -->
+    <script src="~/js/popper.min.js"></script>
+    <!-- Bootstrap -->
+    <script src="~/js/bootstrap.min.js"></script>
+    <!-- All Plugins -->
+    <script src="~/js/confer.bundle.js"></script>
+    <!-- Active -->
+    <script src="~/js/default-assets/active.js"></script>
+
+</body>
+
+</html>

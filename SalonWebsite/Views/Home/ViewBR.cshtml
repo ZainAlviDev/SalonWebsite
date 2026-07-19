@@ -1,0 +1,117 @@
+﻿@{
+    ViewData["Title"] = "View Data";
+    ViewData["Table"] = "Salon";
+}
+@using System.Data;
+<div class="row">
+    <div class="col">
+        <div class="card">
+            <!-- Card header -->
+            <div class="card-header border-0">
+                <h3 class="mb-0">Booking table</h3>
+            </div>
+            <!-- Light table -->
+            <div class="table-responsive">
+                <table class="table align-items-center table-flush">
+                    <thead class="thead-light">
+                        <tr>
+
+                            <th scope="col">Acc Of</th>
+                            <th scope="col">Acc Contact</th>
+
+                            <th scope="col">Bk. For</th>
+                            <th scope="col">Bk Contact</th>
+
+                            <th scope="col">Salon</th>
+                            <th scope="col">Package/Deal</th>
+                            <th scope="col">Type</th>
+                            <th scope="col">BDate</th>
+                            <th scope="col">BTime</th>
+                            <th scope="col">Status</th>
+
+                        </tr>
+                    </thead>
+                    <tbody>
+                       
+                        @if (ViewData.ContainsKey("BookingPackage"))
+                        {
+                            @foreach (DataRow r in (ViewData["BookingPackage"] as DataTable).Rows)
+                            {
+                        <tr>
+                            <th scope="row">
+                                @r["Name"]
+                            </th>
+                            <th scope="row">
+                                @r["Contact"]
+                            </th>
+                            <th scope="row">
+                                @r["BName"]
+                            </th>
+                            <th scope="row">
+                                @r["BContact"]
+                            </th>
+                            <td>
+                                @r["SalonName"]
+                            </td>
+                            <td>
+                                @r["PackageName"]
+                            </td>
+                            <td>
+                                Package
+                            </td>
+                            <td>
+                                @r["BDate"]
+                            </td>
+                            <td>
+                                @r["BTime"]
+                            </td>
+                            <td>
+                                <i class="fas fa-arrow-up text-success mr-3"></i>  @r["BStatus"]
+                            </td>
+                        </tr>
+                            }}
+                        @if (ViewData.ContainsKey("BookingDeal"))
+                        {
+                            @foreach (DataRow r in (ViewData["BookingDeal"] as DataTable).Rows)
+                            {
+                    <tr>
+                        <th scope="row">
+                            @r["Name"]
+                        </th>
+                        <th scope="row">
+                            @r["Contact"]
+                        </th>
+                        <th scope="row">
+                            @r["BName"]
+                        </th>
+                        <th scope="row">
+                            @r["BContact"]
+                        </th>
+                        <td>
+                            @r["SalonName"]
+                        </td>
+                        <td>
+                            @r["DealName"]
+                        </td>
+                        <td>
+                            Deal
+                        </td>
+                        <td>
+                            @r["BDate"]
+                        </td>
+                        <td>
+                            @r["BTime"]
+                        </td>
+                        <td>
+                            <i class="fas fa-arrow-up text-success mr-3"></i>  @r["BStatus"]
+                        </td>
+                    </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+           
+        </div>
+    </div>
+</div>

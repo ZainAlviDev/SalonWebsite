@@ -1,0 +1,199 @@
+﻿@{
+    ViewData["Title"] = "Services Page";
+    Layout = "~/Views/Shared/_FrontLayout.cshtml";
+}
+@inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor
+@using Microsoft.AspNetCore.Http
+<!-- Breadcrumb Area Start -->
+<section class="breadcrumb-area bg-img bg-gradient-overlay jarallax" style="background-image: url(../img/1265.jpg); height:300px;">
+    <div class="container h-100">
+        <div class="row h-100 align-items-center">
+            <div class="col-12">
+                <div class="breadcrumb-content">
+                    <h2 class="page-title">Services Page</h2>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Breadcrumb Area End -->
+<br />
+<br />
+<br />
+<!-- Contact Us Area Start -->
+<!-- Contact Us Area End -->
+<section class="our-schedule-area section-padding-100">
+    <div class="container">
+        <div class="row">
+            <!-- Heading -->
+            <div class="col-12">
+                <div class="section-heading-2 text-center wow fadeInUp" data-wow-delay="300ms">
+
+                    <h4>Our Services</h4>
+                </div>
+            </div>
+        </div>
+        @using System.Data;
+        <div class="row">
+            <div class="col-12">
+                <div class="schedule-tab">
+                    <!-- Nav Tabs -->
+                    <ul class="nav nav-tabs wow fadeInUp" data-wow-delay="300ms" id="conferScheduleTab" role="tablist">
+
+                        @{ int i = 0;}
+                        @foreach (DataRow r in (ViewData["Services"] as DataTable).Rows)
+                        {
+                            i++;
+                            if (i == 1)
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link active" id="monday-tab" data-toggle="tab" href="#step-@r["ServiceID"]" role="tab" aria-controls="step-one" aria-expanded="true">
+                                        @r["ServiceName"] <br> <span>By @r["SalonName"]</span>
+                                    </a>
+                                </li>
+                            }
+                            else
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link" id="monday-tab" data-toggle="tab" href="#step-@r["ServiceID"]" role="tab" aria-controls="step-one" aria-expanded="true">
+                                        @r["ServiceName"] <br> <span>By @r["SalonName"]</span>
+                                    </a>
+                                </li>
+                            }
+                        }
+
+                        <!-- Nav Item -->
+
+                    </ul>
+                </div>
+
+                <!-- Tab Content -->
+                <div class="tab-content" id="conferScheduleTabContent">
+                    @{ Int32 p = 0; Int32 c = 0; Int32 j = 0;}
+                    @foreach (DataRow r in (ViewData["Services"] as DataTable).Rows)
+                    {
+                        p = Convert.ToInt32(r["ServiceID"]);
+                        j++;
+                        if (j == 1)
+                        {
+                            <div class="tab-pane fade show active" id="step-@r["ServiceID"]" role="tabpanel" aria-labelledby="monday-tab">
+
+                                <div class="single-tab-content">
+                                    @foreach (DataRow rr in (ViewData["Packages"] as DataTable).Rows)
+                                    {
+                                        c = Convert.ToInt32(rr["ServiceID"]);
+                                        <!-- Single Tab Content -->
+                                        if (c == p)
+                                        {
+                                            <div class="row">
+                                                <div class="col-12">
+                                                    <!-- Single Schedule Area -->
+                                                    <div class="single-schedule-area d-flex flex-wrap justify-content-between align-items-center wow fadeInUp" data-wow-delay="300ms">
+                                                        <!-- Single Schedule Thumb and Info -->
+                                                        <div class="single-schedule-tumb-info d-flex align-items-center">
+                                                            <!-- Single Schedule Thumb -->
+                                                            <div class="single-schedule-tumb">
+                                                                <img src="~/images/@rr["Photo"]" alt="">
+                                                            </div>
+                                                            <!-- Single Schedule Info -->
+                                                            <div class="single-schedule-info">
+                                                                <h6>@rr["PackageName"]</h6>
+                                                                <p>incl. <span>@rr["Description"]</span></p>
+                                                            </div>
+                                                        </div>
+                                                        <!-- Single Schedule Info -->
+                                                        <div class="schedule-time-place">
+
+                                                            <p><i class="zmdi zmdi-map"></i> @r["Location"]</p>
+                                                        </div>
+                                                        <!-- Schedule Btn -->
+                                                        @if (HttpContextAccessor.HttpContext.Session.GetString("UserID") != null)
+                                                        {
+                                                            <a asp-controller="Front" asp-action="Booking" asp-route-pid="@rr["PackageID"]" asp-route-type="Package" class="btn confer-btn">Book Now <i class="zmdi zmdi-long-arrow-right"></i></a>
+                                                        }
+                                                        else
+                                                        {
+                                                            <a asp-controller="Front" asp-action="Login" class="btn confer-btn">Get Login <i class="zmdi zmdi-long-arrow-right"></i></a>
+
+                                                        }
+                                                    </div>
+
+
+                                                </div>
+
+                                                <!-- More Schedule Btn -->
+
+                                            </div>
+                                        }
+
+                                    }
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="tab-pane fade show " id="step-@r["ServiceID"]" role="tabpanel" aria-labelledby="monday-tab">
+
+                                <div class="single-tab-content">
+                                    @foreach (DataRow rr in (ViewData["Packages"] as DataTable).Rows)
+                                    {
+                                        c = Convert.ToInt32(rr["ServiceID"]);
+                                        <!-- Single Tab Content -->
+                                        if (c == p)
+                                        {
+                                            <div class="row">
+                                                <div class="col-12">
+                                                    <!-- Single Schedule Area -->
+                                                    <div class="single-schedule-area d-flex flex-wrap justify-content-between align-items-center wow fadeInUp" data-wow-delay="300ms">
+                                                        <!-- Single Schedule Thumb and Info -->
+                                                        <div class="single-schedule-tumb-info d-flex align-items-center">
+                                                            <!-- Single Schedule Thumb -->
+                                                            <div class="single-schedule-tumb">
+                                                                <img src="~/images/@rr["Photo"]" alt="">
+                                                            </div>
+                                                            <!-- Single Schedule Info -->
+                                                            <div class="single-schedule-info">
+                                                                <h6>@rr["PackageName"]</h6>
+                                                                <p>icl. <span>@rr["Description"]</span></p>
+                                                            </div>
+                                                        </div>
+                                                        <!-- Single Schedule Info -->
+                                                        <div class="schedule-time-place">
+
+                                                            <p><i class="zmdi zmdi-map"></i> @r["Location"]</p>
+                                                        </div>
+                                                        <!-- Schedule Btn -->
+                                                        @if (HttpContextAccessor.HttpContext.Session.GetString("UserID") != null)
+                                                        {
+                                                            <a asp-controller="Front" asp-action="Booking" asp-route-pid="@rr["PackageID"]" asp-route-type="Package" class="btn confer-btn">Book Now <i class="zmdi zmdi-long-arrow-right"></i></a>
+                                                        }
+                                                        else
+                                                        {
+                                                            <a asp-controller="Front" asp-action="Login" class="btn confer-btn">Get Login <i class="zmdi zmdi-long-arrow-right"></i></a>
+
+                                                        }
+                                                    </div>
+
+
+                                                </div>
+
+                                                <!-- More Schedule Btn -->
+
+                                            </div>
+                                        }
+
+                                    }
+                                </div>
+                            </div>
+                        }
+                    }
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

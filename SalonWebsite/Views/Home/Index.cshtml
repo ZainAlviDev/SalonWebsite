@@ -1,0 +1,100 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+  
+
+<div class="row">
+    <div class="col-xl-8">
+        <div class="card">
+            <div class="card-header border-0">
+                <div class="row align-items-center">
+                    <div class="col">
+                        <h3 class="mb-0">Today Booking Requests</h3>
+                    </div>
+                    <div class="col text-right">
+                        <a asp-controller="Home" asp-action="ViewBookingRequests" class="btn btn-sm btn-primary">See all</a>
+                    </div>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <!-- Projects table -->
+                <table class="table align-items-center table-flush">
+                    <thead class="thead-light">
+                        <tr>
+
+                            <th scope="col">User</th>
+                            <th scope="col">Salon</th>
+                            <th scope="col">Package/Deal</th>
+                            <th scope="col">Type</th>
+                            <th scope="col">BDate</th>
+                            <th scope="col">BTime</th>
+                            <th scope="col">Status</th>
+
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @using System.Data;
+                        @if (ViewData.ContainsKey("BookingPackage"))
+                        {
+                        @foreach (DataRow r in (ViewData["BookingPackage"] as DataTable).Rows)
+                        {
+                            <tr>
+                                <th scope="row">
+                                    @r["Name"]
+                                </th>
+                                <td>
+                                    @r["SalonName"]
+                                </td>
+                                <td>
+                                    @r["PackageName"]
+                                </td>
+                                <td>
+                                    Package
+                                </td>
+                                <td>
+                                    @r["BDate"]
+                                </td>
+                                <td>
+                                    @r["BTime"]
+                                </td>
+                                <td>
+                                    <i class="fas fa-arrow-up text-success mr-3"></i>  @r["BStatus"]
+                                </td>
+                            </tr>
+                        }}
+                        @if (ViewData.ContainsKey("BookingDeal"))
+                        {
+                        @foreach (DataRow r in (ViewData["BookingDeal"] as DataTable).Rows)
+                        {
+                            <tr>
+                                <th scope="row">
+                                    @r["Name"]
+                                </th>
+                                <td>
+                                    @r["SalonName"]
+                                </td>
+                                <td>
+                                    @r["DealName"]
+                                </td>
+                                <td>
+                                    Deal
+                                </td>
+                                <td>
+                                    @r["BDate"]
+                                </td>
+                                <td>
+                                    @r["BTime"]
+                                </td>
+                                <td>
+                                    <i class="fas fa-arrow-up text-success mr-3"></i>  @r["BStatus"]
+                                </td>
+                            </tr>
+                        }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+</div>

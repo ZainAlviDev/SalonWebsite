@@ -1,0 +1,86 @@
+﻿@{
+    ViewData["Title"] = "Signup Page";
+    Layout = "~/Views/Shared/_FrontLayout.cshtml";
+}
+@model SalonWebsite.Models.signup;
+<!-- Breadcrumb Area Start -->
+<section class="breadcrumb-area bg-img bg-gradient-overlay jarallax" style="background-image: url(../img/1265.jpg);">
+    <div class="container h-100">
+        <div class="row h-100 align-items-center">
+            <div class="col-12">
+                <div class="breadcrumb-content">
+                    <h2 class="page-title">Sign Up Page</h2>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Breadcrumb Area End -->
+<!-- Contact Us Area Start -->
+<section class="contact--us-area section-padding-100-0">
+    <div class="container">
+        <div class="row">
+            <!-- Contact Us Thumb -->
+            <div class="col-12 col-lg-6">
+                <div class="contact-us-thumb mb-100">
+                    <img src="~/img/Sign-up.png" height="350px" width="350px" alt="">
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="col-12 col-lg-6">
+                <div class="contact_from_area mb-100 clearfix">
+                    <!-- Contact Heading -->
+                    <div class="contact-heading">
+                        <h4 style="color:forestgreen;">Sign up form</h4>
+                    
+                        <p>@ViewData["Message"]</p>
+                    </div>
+                    <div class="contact_form">
+                        <form asp-controller="Front" asp-action="Signup" method="post">
+                            <div class="contact_input_area">
+                                <div class="row">
+                                    <!-- Form Group -->
+                                    <div class="col-12 col-lg-6">
+                                        <div class="form-group">
+                                            <input type="text" class="form-control mb-30" asp-for="Name" placeholder="Your Name" required pattern="[A-Za-z\s]*" title="Plz enter alphabets">
+                                        </div>
+                                    </div>
+                                    <!-- Form Group -->
+                                    <div class="col-12 col-lg-6">
+                                        <div class="form-group">
+                                            <input type="text" class="form-control mb-30" asp-for="Contact" placeholder="Contact" required pattern="[0-9]{4}-[0-9]{7}" title="Plz enter format xxxx-xxxxxxx">
+                                        </div>
+                                    </div>
+                                    <!-- Form Group -->
+                                    <div class="col-12 col-lg-6">
+                                        <div class="form-group">
+                                            <input type="email" class="form-control mb-30" asp-for="Email" placeholder="E-mail" required>
+                                        </div>
+                                    </div>
+                                    <!-- Form Group -->
+                                    <div class="col-12 col-lg-6">
+                                        <div class="form-group">
+                                            <input type="password" class="form-control mb-30" asp-for="Password" placeholder="Your Password" maxlength="6">
+                                        </div>
+                                    </div>
+
+
+                                    <!-- Form Group -->
+                                    <!-- Button -->
+                                    <div class="col-12">
+                                        <button type="submit" class="btn confer-btn">Create Acoount <i class="zmdi zmdi-long-arrow-right"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

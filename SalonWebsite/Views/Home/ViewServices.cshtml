@@ -1,0 +1,63 @@
+﻿@{
+    ViewData["Title"] = "View Data";
+    ViewData["Table"] = "Services";
+}
+@using System.Data;
+
+<div class="row">
+    <div class="col">
+        <div class="card">
+            <!-- Card header -->
+            <div class="card-header border-0">
+                <h3 class="mb-0">Light table</h3>
+            </div>
+            <!-- Light table -->
+            <div class="table-responsive">
+                <table class="table align-items-center table-flush">
+                    <thead class="thead-light">
+                        <tr>
+                            <th scope="col" class="sort" data-sort="name">Salon Name</th>
+                            <th scope="col" class="sort" data-sort="budget">Service</th>
+               
+                            
+                          
+                            <th scope="col"></th>
+                        </tr>
+                    </thead>
+                    <tbody class="list">
+                        @foreach (DataRow r in (ViewData["Services"] as DataTable).Rows)
+                        {
+                        <tr>
+                            <th scope="row">
+                                <div class="media align-items-center">
+                                    <a href="#" class="avatar rounded-circle mr-3">
+                                        <img alt="Image placeholder" src="~/images/@r["Logo"]">
+                                    </a>
+                                    <div class="media-body">
+                                        <span class="name mb-0 text-sm">@r["SalonName"]</span>
+                                    </div>
+                                </div>
+                            </th>
+                            <td class="budget">
+                                @r["ServiceName"]
+                            </td>
+                            <td class="text-left">
+                                <div class="dropdown">
+                                    <a class="btn btn-sm btn-icon-only text-light" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                        <i class="fas fa-ellipsis-v"></i>Operations
+                                    </a>
+                                    <div class="dropdown-menu dropdown-menu-right dropdown-menu-arrow">
+                                        <a class="dropdown-item" asp-controller="Home" asp-action="DeleteService" asp-route-id="@r["ServiceID"]">Delete </a>
+                                        
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+           
+        </div>
+    </div>
+</div>

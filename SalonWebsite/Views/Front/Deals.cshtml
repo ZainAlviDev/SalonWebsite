@@ -1,0 +1,79 @@
+﻿@inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor
+@using Microsoft.AspNetCore.Http
+@{
+    ViewData["Title"] = "Deals Page";
+    Layout = "~/Views/Shared/_FrontLayout.cshtml";
+}
+<!-- Breadcrumb Area Start -->
+<section class="breadcrumb-area bg-img bg-gradient-overlay jarallax" style="background-image: url(img/1265.jpg); height:300px;">
+    <div class="container h-100">
+        <div class="row h-100 align-items-center">
+            <div class="col-12">
+                <div class="breadcrumb-content">
+                    <h2 class="page-title">Deals Page</h2>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Breadcrumb Area End -->
+<br />
+<br />
+<br />
+<!-- Contact Us Area Start -->
+<!-- Contact Us Area End -->
+<section class="our-ticket-pricing-table-area bg-img bg-gradient-overlay section-padding-100-0 jarallax" style="background-image: url(../img/bg-img/14.jpg);">
+    <div class="container">
+        <div class="row">
+            <!-- Heading -->
+            <div class="col-12">
+                <div class="section-heading text-center wow fadeInUp" data-wow-delay="300ms">
+
+                    <h4>Our Deals</h4>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Single Ticket Pricing Table -->
+            @using System.Data;
+            @foreach (DataRow r in (ViewData["Deals"] as DataTable).Rows)
+            {
+                if (DateTime.Now >= Convert.ToDateTime(r["FromDate"]) && DateTime.Now <= Convert.ToDateTime(r["ToDate"]))
+                {
+                   <div class="col-12 col-lg-4">
+                    <div class="single-ticket-pricing-table text-center mb-100 wow fadeInUp" data-wow-delay="300ms">
+                        <h6 class="ticket-plan">@r["DealName"]</h6>
+                        <h6 class="ticket-plan">@r["FromDate"]-@r["ToDate"]</h6>
+                        <!-- Ticket Icon -->
+                        <div class="ticket-icon">
+                            <img src="~/images/@r["Photo"]" alt="">
+                        </div>
+                        <h2 class="ticket-price"><span>Rs./</span>@r["Price"]</h2>
+                        @if (HttpContextAccessor.HttpContext.Session.GetString("UserID") != null)
+                        {
+
+                            <a asp-controller="Front" asp-action="Booking" asp-route-pid="@r["DealID"]" asp-route-type="Deal" class="btn confer-btn w-100 mb-30">Book Now <i class="zmdi zmdi-long-arrow-right"></i></a>
+                        }
+                        else
+                        {
+                            <a asp-controller="Front" asp-action="Login" class="btn confer-btn w-100 mb-30">Get Login <i class="zmdi zmdi-long-arrow-right"></i></a>
+
+                        }
+                        <!-- Ticket Pricing Table Details -->
+                        <div class="ticket-pricing-table-details">
+                            <p><i class="zmdi zmdi-check"></i> @r["Description"]</p>
+                            <p><i class="zmdi zmdi-map"></i>@r["SalonName"]-@r["Location"]</p>
+                        </div>
+                    </div>
+                </div>
+                }
+            }
+
+        </div>
+    </div>
+</section>

@@ -1,0 +1,79 @@
+﻿@{
+    ViewData["Title"] = "View Data";
+    ViewData["Table"] = "Packages";
+}
+@using System.Data;
+<div class="row">
+    <div class="col">
+        <div class="card">
+            <!-- Card header -->
+            <div class="card-header border-0">
+                <h3 class="mb-0">Light table</h3>
+            </div>
+            <!-- Light table -->
+            <div class="table-responsive">
+                <table class="table align-items-center table-flush">
+                    <thead class="thead-light">
+                        <tr>
+                            <th scope="col" class="sort" data-sort="name">Service Name</th>
+                            <th scope="col" class="sort" data-sort="budget">Package</th>
+
+
+                            <th scope="col" class="sort" data-sort="completion">Descripiton</th>
+                            <th scope="col">Price</th>
+                            <th scope="col"></th>
+                        </tr>
+                    </thead>
+                    <tbody class="list">
+                        @foreach (DataRow r in (ViewData["Packages"] as DataTable).Rows)
+                        {
+                        <tr>
+                            <td class="budget">
+                                @r["ServiceName"]
+                            </td>
+                            <th scope="row">
+                                <div class="media align-items-center">
+                                    <a href="#" class="avatar rounded-circle mr-3">
+                                        <img alt="Image placeholder" src="~/images/@r["Photo"]">
+                                    </a>
+                                    <div class="media-body">
+                                        <span class="name mb-0 text-sm">@r["PackageName"]</span>
+                                    </div>
+                                </div>
+                            </th>
+
+
+
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <span class="completion mr-2">@r["Description"]</span>
+                                    <div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="badge badge-dot mr-4">
+                                    <i class="bg-warning"></i>
+                                    <span class="status">@r["Price"]</span>
+                                </span>
+                            </td>
+                            <td class="text-left">
+                                <div class="dropdown">
+                                    <a class="btn btn-sm btn-icon-only text-light" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                        <i class="fas fa-ellipsis-v"></i>Operations
+                                    </a>
+                                    <div class="dropdown-menu dropdown-menu-right dropdown-menu-arrow">
+                                        <a class="dropdown-item" asp-controller="Home" asp-action="DeletePackage" asp-route-id="@r["PackageID"]">Delete </a>
+
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+           
+        </div>
+    </div>
+</div>
